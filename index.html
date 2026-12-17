@@ -192,7 +192,15 @@ int:[
 ['You trained as a commercial pilot. Why are you applying for this job?','Contesta con tu razón verdadera. Te la van a preguntar.'],
 ['Describe a time you received feedback and what you did with it.','Qué te dijeron, qué cambiaste, qué mejoró.'],
 ['What are your salary expectations?','Da un rango y pregunta si es bruto o neto.'],
-['Do you have any questions for us?','Pregunta por capacitación, metas o el siguiente paso.']],
+['Do you have any questions for us?','Pregunta por capacitación, metas o el siguiente paso.'],
+["Where do you see yourself in two years?", "Una meta realista que tenga que ver con el puesto."],
+["Tell me about a time you worked in a team.", "Cuál era tu parte y qué lograron."],
+["How do you handle repetitive tasks?", "Di cómo mantienes el cuidado y la concentración."],
+["Describe a goal you reached and how you did it.", "Meta, plan, resultado."],
+["How would you explain a product to someone who knows nothing about it?", "Palabras simples y un ejemplo."],
+["What would you do if two customers needed you at the same time?", "Prioriza, avisa a los dos y cumple."],
+["Why should we choose you over other candidates?", "Dos razones concretas, con prueba."],
+["What do you know about our company?", "Un dato real y por qué te interesa."]],
 neg:[
 ['A client says your price is too high. What do you say?','Reconoce, explica el valor y ofrece opciones.'],
 ['Call a client to say their order will arrive two days late.','Discúlpate, da la nueva fecha y ofrece una solución.'],
@@ -201,7 +209,14 @@ neg:[
 ['Ask a supplier for a better price and faster delivery.','Pide con cortesía: "Would it be possible to...?"'],
 ['A customer wants a refund you cannot approve. Respond.','Explica el límite y di qué sí puedes hacer.'],
 ['Disagree politely with a coworker\'s idea in a meeting.','Primero reconoce algo, luego tu punto.'],
-['Present a product you know well in one minute.','Problema, solución, beneficio y siguiente paso.']],
+['Present a product you know well in one minute.','Problema, solución, beneficio y siguiente paso.'],
+["Invite a client to a meeting and suggest two times.", "Motivo, duración y dos horarios."],
+["Explain why a project is late and what you will do about it.", "Causa, plan y nueva fecha. Sin excusas largas."],
+["Ask a client for a payment that is ten days late.", "Firme y amable. Ofrece una forma de resolverlo."],
+["Give feedback to a coworker who keeps arriving late.", "Hecho, efecto y petición."],
+["Leave a voicemail for a customer who did not answer.", "Nombre, motivo, teléfono y cuándo vuelves a llamar."],
+["Convince your manager to try a new idea.", "Problema, propuesta, costo y beneficio."],
+["Summarize a meeting in four sentences.", "Qué se decidió, quién lo hace y para cuándo."]],
 avi:[
 ['Introduce yourself as a pilot: your training, your license and your goals.','Usa: "I hold a commercial pilot license".'],
 ['Tower says: "X-ray Bravo Charlie, taxi to runway two three left via Bravo, hold short of runway two three right." Read it back.','Repite pista, ruta y "holding short". Cierra con tu matrícula.'],
@@ -211,7 +226,14 @@ avi:[
 ['Explain why readbacks are important.','Un motivo, un ejemplo y una conclusión.'],
 ['Tell me about a difficult situation in your flight training and how you handled it.','Qué pasó, qué decidiste y qué aprendiste.'],
 ['You did not understand the controller. What do you say, and why should you never guess?','Usa: "Say again" o "Say again all after...".'],
-['Describe the weather you can see right now as if you were giving a pilot report.','Nubes, viento, visibilidad y temperatura.']]};
+['Describe the weather you can see right now as if you were giving a pilot report.','Nubes, viento, visibilidad y temperatura.'],
+["You have low fuel and there is a long delay. Tell the controller.", "Di \"minimum fuel\" y qué necesitas."],
+["Explain to passengers why the flight is delayed by weather.", "Calma, causa, tiempo estimado y siguiente aviso."],
+["Describe what you do when you lose radio communication.", "Código 7600 y lo que sigue, paso por paso."],
+["Describe a bird strike after takeoff and what you would do.", "Situación, decisión y petición a la torre."],
+["Explain the difference between a runway and a taxiway.", "Para qué sirve cada una, con un ejemplo."],
+["Why is teamwork important in the cockpit?", "Comunicación, carga de trabajo y un ejemplo."],
+["Why do you want to fly for an airline?", "Tu razón verdadera y qué aportas."]]};
 const E={
 int:[
 ['Which answer sounds most professional?',['I fix the problems of people.','I resolve customer issues.','I am solving problem.','I make the problems fix.'],1,'"Resolve customer issues" es la forma natural en atención a clientes.'],
@@ -223,7 +245,37 @@ int:[
 ['Best answer when you did not hear the question:',['What?','Repeat.','Could you repeat that, please?','I no understand.'],2,'Es cortés y claro.'],
 ['I ___ my last job in 2024.',['have left','left','leave','was leave'],1,'Con una fecha terminada se usa pasado simple.'],
 ['"Actually, I work in sales" means:',['Actualmente trabajo en ventas.','En realidad, trabajo en ventas.','Antes trabajaba en ventas.','Ojalá trabajara en ventas.'],1,'"Actually" significa "en realidad". Para "actualmente" se dice "currently".'],
-['I am good ___ solving problems.',['in','at','on','for'],1,'Es "good at" más verbo con -ing.']],
+['I am good ___ solving problems.',['in','at','on','for'],1,'Es "good at" más verbo con -ing.'],
+["I have three years ___ experience.", ["of", "in", "with", "from"], 0, "Se dice \"years of experience\"."],
+["___ you ever worked from home?", ["Have", "Did", "Do", "Are"], 0, "Con \"ever\" y experiencia de vida se usa present perfect."],
+["She suggested ___ the client first.", ["calling", "to call", "call to", "called of"], 0, "Después de \"suggest\" va verbo con -ing."],
+["I am used to ___ under pressure.", ["working", "work", "worked", "be work"], 0, "\"Be used to\" (estar acostumbrado a) lleva -ing."],
+["\"Strengths\" in an interview are:", ["Tus fortalezas", "Tus fuerzas físicas", "Tus pesas", "Tus reglas"], 0, "Lo contrario son \"weaknesses\"."],
+["Which sentence is correct?", ["I agree with you.", "I am agree with you.", "I agreed to you am.", "I do agree to you yes."], 0, "\"Agree\" ya es verbo, no lleva \"am\"."],
+["If I ___ a mistake, I tell my supervisor right away.", ["make", "do", "made", "will make"], 0, "Los errores se \"make\", no se \"do\"."],
+["I ___ English every day at work.", ["use", "am use", "uses", "using"], 0, "Es una rutina: presente simple."],
+["\"I am a fast learner\" means:", ["Aprendo rápido", "Corro rápido", "Leo de prisa", "Enseño rápido"], 0, "Es una fortaleza muy útil en entrevistas."],
+["They asked me where ___.", ["I worked", "did I work", "worked I", "do I worked"], 0, "En preguntas indirectas no se invierte el orden."],
+["My previous job was ___ than this one.", ["easier", "more easy", "easyer", "the easiest"], 0, "\"Easy\" es corta: easier."],
+["I have been working here ___ two years.", ["for", "since", "during", "from"], 0, "\"For\" va con duración; \"since\", con el momento en que empezó."],
+["How do you say \"renuncié\"?", ["I resigned.", "I renounced.", "I retired.", "I was fired."], 0, "\"I retired\" es que te jubilaste."],
+["They ask about your salary expectations. Best answer:", ["I'm looking for a range that matches the role. Is it gross or net?", "Give me a lot of money.", "I don't care.", "You tell me how much, yes?"], 0, "Das apertura y aclaras si es bruto o neto."],
+["Yesterday I ___ to the interview by car.", ["went", "go", "was go", "have go"], 0, "El pasado de \"go\" es \"went\"."],
+["\"Overtime\" is:", ["Horas extra", "Tiempo libre", "Retraso", "Turno nocturno"], 0, "Es el tiempo que trabajas de más."],
+["I would like ___ more about the role.", ["to know", "know", "knowing", "to knowing"], 0, "\"Would like\" lleva \"to\" más verbo."],
+["\"Tell me about a time when...\" asks for:", ["Un ejemplo real de tu experiencia", "La hora", "Tu horario", "Una opinión"], 0, "Cuenta qué pasó, qué hiciste y cómo terminó."],
+["He speaks English very ___.", ["well", "good", "goodly", "nice"], 0, "\"Well\" describe cómo se hace algo."],
+["___ your help, we finished on time.", ["Thanks to", "Thanks for", "Thank you", "Because"], 0, "\"Thanks to\" es \"gracias a\"."],
+["There ___ many customers yesterday.", ["were", "was", "had", "is"], 0, "\"Customers\" es plural: were."],
+["\"Reliable\" means:", ["Confiable", "Relajado", "Relativo", "Rápido"], 0, "Es alguien con quien se puede contar."],
+["I can start ___ Monday.", ["on", "in", "at", "the"], 0, "Los días van con \"on\"."],
+["The job requires ___ attention to detail.", ["a lot of", "many", "a lots of", "much of"], 0, "\"Attention\" no se cuenta, no lleva \"many\"."],
+["I didn't ___ the email.", ["receive", "received", "receiving", "receives"], 0, "Después de \"didn't\" el verbo va sin cambio."],
+["When is it good to ask \"Could you tell me more about the team?\"", ["Al final, cuando te piden preguntas", "Nunca", "Antes de saludar", "Solo por correo"], 0, "Preguntar muestra interés."],
+["I am interested ___ this position.", ["in", "on", "for", "at"], 0, "Siempre es \"interested in\"."],
+["My coworkers describe me ___ patient.", ["as", "like", "how", "for"], 0, "Se dice \"describe someone as\"."],
+["\"Tell me about your background\" asks about:", ["Tu trayectoria", "Tu fondo de pantalla", "Tu espalda", "Tu casa"], 0, "Habla de estudios y experiencia."],
+["I ___ finished my training.", ["have just", "just have been", "am just", "has just"], 0, "\"Have just\" es \"acabo de\"."]],
 neg:[
 ['We need to ___ the meeting to Friday.',['postpone','cancel','retire','delay of'],0,'"Postpone" es mover a una fecha posterior.'],
 ['"Follow up" with a client means:',['Seguirlo en redes','Darle seguimiento','Despedirlo','Cobrarle'],1,'Es volver a contactar para continuar un asunto.'],
@@ -234,7 +286,37 @@ neg:[
 ['An "invoice" is:',['Una factura','Una voz','Una invitación','Un envío'],0,'No confundir con "receipt", que es el recibo de pago.'],
 ['If you ordered today, we ___ it on Monday.',['will deliver','would deliver','delivered','deliver'],1,'Segundo condicional: if + pasado, would + verbo.'],
 ['Let\'s discuss ___ the budget.',['about','of','(nothing)','on'],2,'"Discuss" va directo, sin "about".'],
-['"We are on the same page" means:',['Leemos lo mismo','Estamos de acuerdo','Faltan hojas','Vamos tarde'],1,'Es decir que entienden y piensan lo mismo.']],
+['"We are on the same page" means:',['Leemos lo mismo','Estamos de acuerdo','Faltan hojas','Vamos tarde'],1,'Es decir que entienden y piensan lo mismo.'],
+["A \"refund\" is:", ["Un reembolso", "Una refundación", "Un refuerzo", "Un recargo"], 0, "Es devolver el dinero al cliente."],
+["Please find the file ___.", ["attached", "attaching", "attach", "to attach"], 0, "\"Attached\" es \"adjunto\"."],
+["\"ASAP\" means:", ["Lo antes posible", "Al final del día", "Sin prisa", "Mañana"], 0, "Son las siglas de \"as soon as possible\"."],
+["I'm calling ___ your order.", ["about", "of", "to", "at"], 0, "\"About\" es \"acerca de\"."],
+["The meeting was ___ because the manager was sick.", ["called off", "called up", "called in", "called for"], 0, "\"Call off\" es cancelar."],
+["\"To reach out to someone\" means:", ["Ponerse en contacto", "Alcanzarlo corriendo", "Despedirlo", "Ignorarlo"], 0, "Muy usado en correos de trabajo."],
+["We look forward to ___ with you.", ["working", "work", "worked", "be work"], 0, "\"Look forward to\" lleva -ing."],
+["The price ___ taxes.", ["includes", "include", "including", "is include"], 0, "\"The price\" es singular: lleva s."],
+["\"Revenue\" is:", ["Los ingresos", "La reventa", "Los impuestos", "La deuda"], 0, "No es la ganancia: falta restar los costos."],
+["Could you ___ me a favor?", ["do", "make", "give", "take"], 0, "La frase fija es \"do a favor\"."],
+["Let's ___ a decision today.", ["make", "do", "give", "put"], 0, "Las decisiones se \"make\"."],
+["\"We're running out of stock\" means:", ["Se está acabando el inventario", "Corremos al almacén", "Tenemos de sobra", "Cerramos la tienda"], 0, "\"Run out of\" es quedarse sin algo."],
+["How ___ does it cost?", ["much", "many", "often", "long"], 0, "El dinero va con \"how much\"."],
+["This month's sales were lower ___ last month's.", ["than", "that", "then", "as"], 0, "Las comparaciones van con \"than\"."],
+["\"I'll get back to you\" means:", ["Te contacto después", "Regreso a tu casa", "Te doy la espalda", "Te devuelvo el dinero"], 0, "Úsala cuando necesitas revisar algo."],
+["You should ___ the customer.", ["call", "to call", "calling", "called"], 0, "Después de \"should\" va el verbo solo."],
+["The report must be ___ by Friday.", ["finished", "finish", "finishing", "to finish"], 0, "Voz pasiva: be más participio."],
+["\"Customer retention\" is about:", ["Lograr que los clientes se queden", "Detener a los clientes", "Cobrarles de más", "Buscar clientes nuevos"], 0, "\"Retain\" es conservar."],
+["We offer a 10% discount ___ orders over $100.", ["on", "of", "at", "by"], 0, "Se dice \"a discount on\"."],
+["\"Shipping\" is:", ["El envío", "El barco", "Las compras", "El empaque"], 0, "\"Shipping costs\" son los gastos de envío."],
+["I appreciate ___ your time.", ["(nothing)", "for", "of", "about"], 0, "\"Appreciate\" va directo, sin preposición."],
+["The most professional way to say no is:", ["I'm afraid we can't do that, but here is another option.", "No way.", "It's impossible, bye.", "That is your problem."], 0, "Reconoces el límite y ofreces una salida."],
+["The client ___ the contract yesterday.", ["signed", "has signed", "signs", "sign"], 0, "\"Yesterday\" pide pasado simple."],
+["\"The bottom line\" means:", ["Lo esencial, el resultado final", "La última fila", "El piso", "El subtítulo"], 0, "Viene de la última línea de un estado financiero."],
+["We need ___ information.", ["more", "an", "many", "two"], 0, "\"Information\" no se cuenta ni lleva plural."],
+["\"To meet a deadline\" means:", ["Cumplir con la fecha límite", "Conocer a alguien", "Aplazar la entrega", "Tener una junta"], 0, "Lo contrario es \"miss a deadline\"."],
+["I ___ you an email this morning.", ["sent", "send", "sended", "have send"], 0, "El pasado de \"send\" es \"sent\"."],
+["The \"agenda\" of a meeting is:", ["La lista de temas", "El directorio", "La libreta", "Tu horario personal"], 0, "Tu agenda personal es \"planner\" o \"calendar\"."],
+["If we don't ship today, the order ___ late.", ["will be", "would was", "is been", "be"], 0, "Primer condicional: if + presente, will."],
+["\"Let's touch base tomorrow\" means:", ["Hablemos brevemente mañana", "Juguemos beisbol", "Aterricemos mañana", "Cerremos mañana"], 0, "Es ponerse al día rápido."]],
 avi:[
 ['"Roger" means:',['Sí','Recibí todo tu último mensaje','Lo voy a cumplir','Repite'],1,'Solo confirma que recibiste. No sirve para contestar sí o no.'],
 ['"Wilco" means:',['Entendí y voy a cumplir','Espera','No puedo','Permiso concedido'],0,'Viene de "will comply".'],
@@ -245,11 +327,71 @@ avi:[
 ['Which instruction must always be read back?',['The weather outlook','A hold short clearance','A greeting','The tower\'s name'],1,'Las instrucciones sobre pistas, como "hold short", siempre se repiten.'],
 ['"Stand by" means:',['Despega','Espera, te llamo','Aterriza','Cambia de frecuencia'],1,'No es una autorización.'],
 ['The letter J in the ICAO alphabet is:',['Juliett','Jota','Jack','Jupiter'],0,'Se escribe Juliett, con doble t.'],
-['"Go around" tells you to:',['Dar la vuelta en tierra','Interrumpir la aproximación','Rodear una nube','Regresar a la plataforma'],1,'Es abandonar la aproximación y volver a intentarlo.']]};
+['"Go around" tells you to:',['Dar la vuelta en tierra','Interrumpir la aproximación','Rodear una nube','Regresar a la plataforma'],1,'Es abandonar la aproximación y volver a intentarlo.'],
+["\"Affirm\" means:", ["Sí", "No", "Espera", "Repite"], 0, "En radio se prefiere \"affirm\" a \"yes\"."],
+["\"Negative\" means:", ["No, o no es correcto", "Recibido", "Espera", "Cambio de frecuencia"], 0, "También niega un permiso."],
+["Which phrase authorizes you to take off?", ["Cleared for take-off", "Line up and wait", "Hold position", "Ready for departure"], 0, "Solo con esa autorización se despega."],
+["\"Line up and wait\" means:", ["Entra a la pista, alinéate y espera", "Despega ya", "Espera antes de la pista", "Abandona la pista"], 0, "Todavía no es autorización para despegar."],
+["\"Hold position\" means:", ["Detente donde estás", "Sigue rodando", "Regresa al hangar", "Despega"], 0, "No avances hasta nueva instrucción."],
+["\"Vacate the runway\" means:", ["Libera la pista", "Entra a la pista", "Limpia la pista", "Cierra la pista"], 0, "Sal por la calle de rodaje que te indiquen."],
+["\"Squawk\" refers to:", ["El código del transpondedor", "El volumen de la radio", "El altímetro", "El clima"], 0, "\"Squawk 1200\" es poner ese código."],
+["Transponder code 7700 is for:", ["Emergencia", "Falla de radio", "Interferencia ilícita", "Vuelo visual"], 0, "7600 es falla de comunicaciones y 7500, interferencia ilícita."],
+["Transponder code 7600 is for:", ["Falla de comunicaciones", "Emergencia médica", "Interferencia ilícita", "Vuelo visual"], 0, "7700 es emergencia."],
+["\"Heading\" is:", ["El rumbo", "La altitud", "La velocidad", "El encabezado"], 0, "Se da en tres dígitos: \"heading zero nine zero\"."],
+["A \"headwind\" is:", ["Viento de frente", "Viento de cola", "Viento cruzado", "Viento en calma"], 0, "El de cola es \"tailwind\"."],
+["A \"crosswind\" is:", ["Viento cruzado", "Viento de frente", "Viento de cola", "Una tormenta"], 0, "Viene de un costado de la pista."],
+["A \"gust\" is:", ["Una ráfaga", "Una nube", "Una pista", "Una falla"], 0, "\"Gusting two five\" es con ráfagas de 25."],
+["A \"taxiway\" is:", ["Una calle de rodaje", "Una parada de taxis", "Una pista de aterrizaje", "Una plataforma"], 0, "La pista es \"runway\"."],
+["A \"holding pattern\" is:", ["Un circuito de espera", "Un patrón de nubes", "Una falla repetida", "Una lista de revisión"], 0, "Se vuela mientras esperas autorización."],
+["\"Say your intentions\" means:", ["Diga qué piensa hacer", "Diga su nombre", "Repita el mensaje", "Cambie de altitud"], 0, "El controlador quiere saber tu plan."],
+["On the radio, \"correction\" means:", ["Corrijo lo que acabo de decir", "Tienes razón", "Error del controlador", "Fin del mensaje"], 0, "Después dices la versión correcta."],
+["\"Disregard\" means:", ["Ignora el mensaje anterior", "Repite el mensaje", "Obedece de inmediato", "Guarda silencio para siempre"], 0, "Haz como si no se hubiera transmitido."],
+["\"Report passing flight level 100\" means:", ["Avisa al cruzar el nivel 100", "Quédate en nivel 100", "No cruces el nivel 100", "Pide el nivel 100"], 0, "Avisas justo al pasar por ese nivel."],
+["The opposite of \"climb\" is:", ["descend", "turn", "hold", "land on"], 0, "\"Climb\" es ascender."],
+["The pilot ___ the checklist before every flight.", ["completes", "complete", "completing", "is complete"], 0, "\"The pilot\" es singular: lleva s."],
+["\"Fuel endurance\" is:", ["Cuánto tiempo alcanza el combustible", "La calidad del combustible", "El precio del combustible", "La presión del combustible"], 0, "Se da en horas y minutos."],
+["\"Minimum fuel\" tells the controller that:", ["Ya no puedes aceptar más demora", "Declaras emergencia", "Vas a cargar combustible", "Tu tanque está lleno"], 0, "La emergencia se declara con \"Mayday fuel\"."],
+["Fog reduces ___.", ["visibility", "altitude", "heading", "fuel"], 0, "\"Fog\" es niebla."],
+["In weather, the \"ceiling\" is about:", ["La altura de las nubes que cubren la mayor parte del cielo", "El techo del hangar", "La altitud máxima del avión", "El nivel de vuelo"], 0, "Un techo bajo complica la aproximación."],
+["A \"bird strike\" is:", ["Un choque con aves", "Una huelga", "Un tipo de avión", "Un viraje brusco"], 0, "Se reporta siempre."],
+["We ___ moderate turbulence ten minutes ago.", ["encountered", "encounter", "have encounter", "encountering"], 0, "\"Ago\" pide pasado simple."],
+["The \"first officer\" is:", ["El copiloto", "El capitán", "El controlador", "El jefe de cabina"], 0, "El capitán es \"captain\"."],
+["\"Wake turbulence\" is:", ["La que deja otro avión al pasar", "La de una tormenta", "La de la mañana", "La de una montaña"], 0, "Por eso se guarda separación con aviones grandes."],
+["\"Pan-pan\" is used for:", ["Urgencia sin peligro grave inminente", "Peligro grave inminente", "Saludar", "Cambiar de frecuencia"], 0, "Con peligro grave inminente se usa \"Mayday\"."]]};
 const F={
-int:[['Thank you for the opportunity to speak with you today.','Gracias por la oportunidad de hablar hoy con usted.'],['I have worked in customer service since 2023.','Trabajo en servicio al cliente desde 2023.'],['I take ownership of every case until it is resolved.','Me hago cargo de cada caso hasta resolverlo.'],['Let me give you an example.','Le doy un ejemplo.'],['I stay calm under pressure.','Mantengo la calma bajo presión.'],['That is a great question. Let me think for a moment.','Buena pregunta. Déjeme pensar un momento.'],['I learn new tools quickly.','Aprendo herramientas nuevas rápido.'],['I am available to start next week.','Puedo empezar la próxima semana.'],['What does a typical day look like in this role?','¿Cómo es un día normal en este puesto?'],['What are the next steps in the process?','¿Cuáles son los siguientes pasos?']],
-neg:[['How can I assist you today?','¿En qué puedo ayudarle hoy?'],['I understand your concern.','Entiendo su preocupación.'],['Let me look into that for you.','Permítame revisarlo.'],['I apologize for the inconvenience.','Disculpe la molestia.'],['I will follow up with you by Friday.','Le doy seguimiento a más tardar el viernes.'],['Could you please confirm your email address?','¿Me confirma su correo?'],['Let\'s go over the main points.','Repasemos los puntos principales.'],['Would it be possible to get a better price?','¿Sería posible un mejor precio?'],['I see your point, but I have a different view.','Entiendo su punto, pero lo veo distinto.'],['Thank you for your patience.','Gracias por su paciencia.']],
-avi:[['Say again all after runway.','Repita todo lo que sigue después de "runway".'],['Holding short of runway two three right, X-ray Bravo Charlie.','Esperando fuera de la pista 23 derecha, XBC.'],['Request ten miles left of track due to weather.','Solicito diez millas a la izquierda de la ruta por meteorología.'],['Unable to maintain flight level two four zero.','No puedo mantener nivel de vuelo 240.'],['Going around, X-ray Bravo Charlie.','Motor y al aire, XBC.'],['Ready for departure, runway zero five left.','Listo para salir, pista 05 izquierda.'],['We have a passenger who needs medical assistance on arrival.','Traemos un pasajero que necesita asistencia médica al llegar.'],['I hold a commercial pilot license.','Tengo licencia de piloto comercial.'],['Moderate turbulence between eight and ten thousand feet.','Turbulencia moderada entre ocho y diez mil pies.'],['Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett.','Alfabeto, de la A a la J'],['Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango.','Alfabeto, de la K a la T'],['Uniform, Victor, Whiskey, X-ray, Yankee, Zulu.','Alfabeto, de la U a la Z']]};
+int:[['Thank you for the opportunity to speak with you today.','Gracias por la oportunidad de hablar hoy con usted.'],['I have worked in customer service since 2023.','Trabajo en servicio al cliente desde 2023.'],['I take ownership of every case until it is resolved.','Me hago cargo de cada caso hasta resolverlo.'],['Let me give you an example.','Le doy un ejemplo.'],['I stay calm under pressure.','Mantengo la calma bajo presión.'],['That is a great question. Let me think for a moment.','Buena pregunta. Déjeme pensar un momento.'],['I learn new tools quickly.','Aprendo herramientas nuevas rápido.'],['I am available to start next week.','Puedo empezar la próxima semana.'],['What does a typical day look like in this role?','¿Cómo es un día normal en este puesto?'],['What are the next steps in the process?','¿Cuáles son los siguientes pasos?'],
+["I have strong attention to detail.", "Pongo mucha atención a los detalles."],
+["I enjoy solving problems and helping people.", "Me gusta resolver problemas y ayudar a la gente."],
+["I work well both alone and in a team.", "Trabajo bien solo y en equipo."],
+["My goal is to grow with the company.", "Mi meta es crecer con la empresa."],
+["I keep my notes organized and follow every step.", "Tengo mis notas en orden y sigo cada paso."],
+["Could you repeat the question, please?", "¿Me repite la pregunta, por favor?"],
+["I made a mistake, and here is what I learned.", "Cometí un error, y esto fue lo que aprendí."],
+["I am comfortable working with technology.", "Me siento cómodo trabajando con tecnología."],
+["I can handle several tasks at the same time.", "Puedo manejar varias tareas a la vez."],
+["Thank you for your time. I look forward to hearing from you.", "Gracias por su tiempo. Quedo al pendiente de su respuesta."]],
+neg:[['How can I assist you today?','¿En qué puedo ayudarle hoy?'],['I understand your concern.','Entiendo su preocupación.'],['Let me look into that for you.','Permítame revisarlo.'],['I apologize for the inconvenience.','Disculpe la molestia.'],['I will follow up with you by Friday.','Le doy seguimiento a más tardar el viernes.'],['Could you please confirm your email address?','¿Me confirma su correo?'],['Let\'s go over the main points.','Repasemos los puntos principales.'],['Would it be possible to get a better price?','¿Sería posible un mejor precio?'],['I see your point, but I have a different view.','Entiendo su punto, pero lo veo distinto.'],['Thank you for your patience.','Gracias por su paciencia.'],
+["I'm calling about your recent order.", "Le llamo por su pedido reciente."],
+["Could you hold for a moment, please?", "¿Me espera un momento en la línea, por favor?"],
+["Your order will arrive on Thursday.", "Su pedido llega el jueves."],
+["I will send you the details by email.", "Le mando los detalles por correo."],
+["What is the best time to call you?", "¿A qué hora le conviene que le llame?"],
+["We can offer you a ten percent discount.", "Podemos ofrecerle un diez por ciento de descuento."],
+["Is there anything else I can help you with?", "¿Hay algo más en lo que pueda ayudarle?"],
+["Let me check with my manager.", "Permítame consultarlo con mi gerente."],
+["I'm afraid that is not possible, but I have another option.", "Me temo que no es posible, pero tengo otra opción."],
+["Let's schedule a meeting for next week.", "Agendemos una junta para la próxima semana."]],
+avi:[['Say again all after runway.','Repita todo lo que sigue después de "runway".'],['Holding short of runway two three right, X-ray Bravo Charlie.','Esperando fuera de la pista 23 derecha, XBC.'],['Request ten miles left of track due to weather.','Solicito diez millas a la izquierda de la ruta por meteorología.'],['Unable to maintain flight level two four zero.','No puedo mantener nivel de vuelo 240.'],['Going around, X-ray Bravo Charlie.','Motor y al aire, XBC.'],['Ready for departure, runway zero five left.','Listo para salir, pista 05 izquierda.'],['We have a passenger who needs medical assistance on arrival.','Traemos un pasajero que necesita asistencia médica al llegar.'],['I hold a commercial pilot license.','Tengo licencia de piloto comercial.'],['Moderate turbulence between eight and ten thousand feet.','Turbulencia moderada entre ocho y diez mil pies.'],['Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett.','Alfabeto, de la A a la J'],['Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango.','Alfabeto, de la K a la T'],['Uniform, Victor, Whiskey, X-ray, Yankee, Zulu.','Alfabeto, de la U a la Z'],
+["Request taxi to runway two three left.", "Solicito rodaje a la pista 23 izquierda."],
+["Cleared for takeoff, runway zero five left, X-ray Bravo Charlie.", "Autorizado a despegar, pista 05 izquierda, XBC."],
+["Climbing to flight level one eight zero.", "Ascendiendo a nivel de vuelo 180."],
+["Request descent due to icing.", "Solicito descenso por formación de hielo."],
+["We are low on fuel and request priority.", "Traemos poco combustible y solicitamos prioridad."],
+["Runway vacated, X-ray Bravo Charlie.", "Pista libre, XBC."],
+["Say again, your transmission was broken.", "Repita, su transmisión se oyó cortada."],
+["The visibility is getting worse ahead of us.", "La visibilidad está empeorando adelante."],
+["Wind two four zero degrees, one five knots.", "Viento de 240 grados, 15 nudos."],
+["Tower, we have a problem with the landing gear.", "Torre, tenemos un problema con el tren de aterrizaje."]]};
 const J=[['Soporte al cliente bilingüe','bilingual customer support representative'],['Ventas por teléfono','phone sales representative'],['Intérprete médico','medical interpreter, English and Spanish'],['Reservaciones y viajes','reservations agent'],['Asistente virtual o administrativo','virtual administrative assistant'],['Video y redes sociales','social media video creator'],['Piloto en una aerolínea','first officer at an airline'],['Operaciones aéreas o despacho','flight operations or dispatch assistant']];
 
 /* ajustes: cómo responde */
@@ -286,7 +428,7 @@ let smp,dic,tts=phone,doc,live=false,sink=null,base='',part='',t0=0,secs=0;
 const C=window.claude,use=n=>C?.use?C.use(n).catch(()=>null):Promise.resolve(null);
 const word=s=>(s.toLowerCase().replace(/[’]/g,"'").match(/[a-z0-9']+/g)||[]);
 async function ask(){throw{message:'',nokey:1}}
-const ES={"after": "AF-ter", "again": "a-GUEN", "alfa": "AL-fa", "am": "am", "and": "and", "apologize": "a-PA-lo-yais", "are": "ar", "around": "a-RAUND", "arrival": "a-RAI-vol", "assist": "a-SIST", "assistance": "a-SIS-tans", "available": "a-VEI-la-bol", "be": "bi", "better": "BE-ter", "between": "bi-TUIN", "bravo": "BRA-vou", "but": "bot", "by": "bai", "calm": "cam", "can": "quen", "case": "queis", "charlie": "CHAR-li", "commercial": "co-MER-shal", "concern": "con-SERN", "confirm": "con-FERM", "could": "cud", "customer": "COS-to-mer", "day": "dei", "delta": "DEL-ta", "departure": "di-PAR-cher", "different": "DI-frent", "does": "das", "due": "du", "echo": "E-cou", "eight": "eit", "email": "I-meil", "every": "EV-ri", "example": "eg-SAM-pol", "feet": "fiit", "five": "faiv", "flight": "flait", "follow": "FA-lou", "for": "for", "four": "for", "foxtrot": "FAKS-trat", "friday": "FRAI-dei", "get": "guet", "give": "guiv", "go": "gou", "going": "GOU-ing", "golf": "golf", "great": "greit", "have": "jav", "hold": "jould", "holding": "JOUL-ding", "hotel": "jou-TEL", "how": "jau", "i": "ai", "in": "in", "inconvenience": "in-con-VI-niens", "india": "IN-dia", "into": "IN-tu", "is": "is", "it": "it", "juliett": "YU-li-et", "kilo": "KI-lou", "learn": "lern", "left": "left", "let": "let", "lets": "lets", "level": "LE-vol", "license": "LAI-sens", "like": "laik", "lima": "LI-ma", "look": "luk", "main": "mein", "maintain": "mein-TEIN", "me": "mi", "medical": "ME-di-col", "mike": "maik", "miles": "mails", "moderate": "MA-de-ret", "moment": "MOU-ment", "needs": "niids", "new": "nu", "next": "nekst", "november": "nou-VEM-ber", "of": "ov", "on": "on", "opportunity": "a-per-TU-ni-ti", "oscar": "OS-car", "over": "OU-ver", "ownership": "OU-ner-ship", "papa": "pa-PA", "passenger": "PA-sen-yer", "patience": "PEI-shens", "pilot": "PAI-lot", "please": "pliis", "point": "point", "points": "points", "possible": "PA-si-bol", "pressure": "PRE-sher", "price": "prais", "process": "PRA-ses", "quebec": "que-BEK", "question": "KUES-chon", "quickly": "KUIK-li", "ready": "RE-di", "request": "ri-KUEST", "resolved": "ri-SALVD", "right": "rait", "role": "roul", "romeo": "ROU-miou", "runway": "RAN-uei", "say": "sei", "see": "sii", "service": "SER-vis", "short": "short", "sierra": "si-E-ra", "since": "sins", "speak": "spiik", "start": "start", "stay": "stei", "steps": "steps", "take": "teik", "tango": "TAN-gou", "ten": "ten", "thank": "zenk", "that": "dat", "the": "de", "think": "zink", "this": "dis", "thousand": "ZAU-sand", "three": "zrii", "to": "tu", "today": "tu-DEI", "tools": "tuuls", "track": "trak", "turbulence": "TER-biu-lens", "two": "tu", "typical": "TI-pi-col", "unable": "an-EI-bol", "under": "AN-der", "understand": "an-der-STAND", "uniform": "IU-ni-form", "until": "an-TIL", "up": "ap", "victor": "VIK-ter", "view": "viu", "we": "ui", "weather": "UE-der", "week": "uiik", "what": "uat", "whiskey": "UIS-ki", "who": "ju", "will": "uil", "with": "uid", "worked": "uerkt", "would": "wud", "x-ray": "EKS-rei", "xray": "EKS-rei", "yankee": "YAN-ki", "you": "iu", "your": "ior", "zero": "SI-rou", "zulu": "SU-lu", "as": "as", "all": "ol", "address": "A-dres", "a": "a", "thanks": "zenks"};
+const ES={"after": "AF-ter", "again": "a-GUEN", "alfa": "AL-fa", "am": "am", "and": "and", "apologize": "a-PA-lo-yais", "are": "ar", "around": "a-RAUND", "arrival": "a-RAI-vol", "assist": "a-SIST", "assistance": "a-SIS-tans", "available": "a-VEI-la-bol", "be": "bi", "better": "BE-ter", "between": "bi-TUIN", "bravo": "BRA-vou", "but": "bot", "by": "bai", "calm": "cam", "can": "quen", "case": "queis", "charlie": "CHAR-li", "commercial": "co-MER-shal", "concern": "con-SERN", "confirm": "con-FERM", "could": "cud", "customer": "COS-to-mer", "day": "dei", "delta": "DEL-ta", "departure": "di-PAR-cher", "different": "DI-frent", "does": "das", "due": "du", "echo": "E-cou", "eight": "eit", "email": "I-meil", "every": "EV-ri", "example": "eg-SAM-pol", "feet": "fiit", "five": "faiv", "flight": "flait", "follow": "FA-lou", "for": "for", "four": "for", "foxtrot": "FAKS-trat", "friday": "FRAI-dei", "get": "guet", "give": "guiv", "go": "gou", "going": "GOU-ing", "golf": "golf", "great": "greit", "have": "jav", "hold": "jould", "holding": "JOUL-ding", "hotel": "jou-TEL", "how": "jau", "i": "ai", "in": "in", "inconvenience": "in-con-VI-niens", "india": "IN-dia", "into": "IN-tu", "is": "is", "it": "it", "juliett": "YU-li-et", "kilo": "KI-lou", "learn": "lern", "left": "left", "let": "let", "lets": "lets", "level": "LE-vol", "license": "LAI-sens", "like": "laik", "lima": "LI-ma", "look": "luk", "main": "mein", "maintain": "mein-TEIN", "me": "mi", "medical": "ME-di-col", "mike": "maik", "miles": "mails", "moderate": "MA-de-ret", "moment": "MOU-ment", "needs": "niids", "new": "nu", "next": "nekst", "november": "nou-VEM-ber", "of": "ov", "on": "on", "opportunity": "a-per-TU-ni-ti", "oscar": "OS-car", "over": "OU-ver", "ownership": "OU-ner-ship", "papa": "pa-PA", "passenger": "PA-sen-yer", "patience": "PEI-shens", "pilot": "PAI-lot", "please": "pliis", "point": "point", "points": "points", "possible": "PA-si-bol", "pressure": "PRE-sher", "price": "prais", "process": "PRA-ses", "quebec": "que-BEK", "question": "KUES-chon", "quickly": "KUIK-li", "ready": "RE-di", "request": "ri-KUEST", "resolved": "ri-SALVD", "right": "rait", "role": "roul", "romeo": "ROU-miou", "runway": "RAN-uei", "say": "sei", "see": "sii", "service": "SER-vis", "short": "short", "sierra": "si-E-ra", "since": "sins", "speak": "spiik", "start": "start", "stay": "stei", "steps": "steps", "take": "teik", "tango": "TAN-gou", "ten": "ten", "thank": "zenk", "that": "dat", "the": "de", "think": "zink", "this": "dis", "thousand": "ZAU-sand", "three": "zrii", "to": "tu", "today": "tu-DEI", "tools": "tuuls", "track": "trak", "turbulence": "TER-biu-lens", "two": "tu", "typical": "TI-pi-col", "unable": "an-EI-bol", "under": "AN-der", "understand": "an-der-STAND", "uniform": "IU-ni-form", "until": "an-TIL", "up": "ap", "victor": "VIK-ter", "view": "viu", "we": "ui", "weather": "UE-der", "week": "uiik", "what": "uat", "whiskey": "UIS-ki", "who": "ju", "will": "uil", "with": "uid", "worked": "uerkt", "would": "wud", "x-ray": "EKS-rei", "xray": "EKS-rei", "yankee": "YAN-ki", "you": "iu", "your": "ior", "zero": "SI-rou", "zulu": "SU-lu", "as": "as", "all": "ol", "address": "A-dres", "a": "a", "thanks": "zenks", "about": "a-BAUT", "afraid": "a-FREID", "ahead": "a-JED", "alone": "a-LOUN", "an": "an", "another": "a-NA-der", "anything": "E-ni-zing", "arrive": "a-RAIV", "at": "at", "attention": "a-TEN-shon", "best": "best", "both": "bouz", "broken": "BROU-ken", "call": "col", "calling": "CO-ling", "check": "chek", "cleared": "cliird", "climbing": "CLAI-ming", "comfortable": "COMF-ter-bol", "company": "COM-pa-ni", "degrees": "di-GRIIS", "descent": "di-SENT", "detail": "DI-teil", "details": "DI-teils", "discount": "DIS-caunt", "else": "els", "enjoy": "en-YOI", "forward": "FOR-uerd", "from": "from", "fuel": "fiuul", "gear": "guir", "getting": "GUE-ting", "goal": "goul", "grow": "grou", "handle": "JAN-dol", "hearing": "JI-ring", "help": "jelp", "helping": "JEL-ping", "here": "jir", "icing": "AI-sing", "im": "aim", "keep": "kiip", "knots": "nats", "landing": "LAN-ding", "learned": "lernd", "low": "lou", "made": "meid", "manager": "MA-ne-yer", "meeting": "MII-ting", "mistake": "mis-TEIK", "my": "mai", "not": "nat", "notes": "nouts", "offer": "O-fer", "one": "uan", "option": "AP-shon", "order": "OR-der", "organized": "OR-ga-naisd", "people": "PI-pol", "percent": "per-SENT", "priority": "prai-O-ri-ti", "problem": "PRA-blem", "problems": "PRA-blems", "recent": "RI-sent", "repeat": "ri-PIIT", "same": "seim", "schedule": "SKE-yul", "send": "send", "several": "SEV-rol", "solving": "SAL-ving", "step": "step", "strong": "strong", "takeoff": "TEIK-of", "tasks": "tasks", "taxi": "TAK-si", "team": "tiim", "technology": "tek-NA-lo-yi", "there": "der", "thursday": "ZERS-dei", "time": "taim", "tower": "TAU-er", "transmission": "trans-MI-shon", "us": "as", "vacated": "VEI-kei-ted", "visibility": "vi-si-BI-li-ti", "was": "uas", "well": "uel", "wind": "uind", "work": "uerk", "working": "UER-king", "worse": "uers"};
 // consejos fijos para quien habla español, según cómo se escribe la palabra
 const RULE=[[/^(the|this|that|with|weather|there|they|than|then|other|another|together)$/,'Esta "th" suena como una d suave, con la punta de la lengua entre los dientes.'],[/th/,'Saca la punta de la lengua entre los dientes y sopla; no es "t" ni "s".'],[/(ed)$/,'La "-ed" casi nunca suena "ed": aquí es solo una t o d corta al final.'],[/^s[ptkclmnqw]/,'Empieza directo en la s, sin ponerle una "e" antes.'],[/(tion|sion|cial|tience)/,'Esa parte suena "sh", suave y corta.'],[/^(h|who)/,'La h sí suena: es aire suave, más ligera que la "j" del español.'],[/^r|wr/,'La r no vibra: curva la lengua hacia atrás sin tocar el paladar.'],[/^v|v/,'Muerde suave el labio de abajo para la v; no es b.'],[/^w|wh/,'Empieza con los labios redondos, como "u", sin meter una "g".'],[/(ee|ea)/,'Alarga la i y sonríe al decirla.'],[/z/,'La z vibra, como un zumbido de abeja.'],[/^(j|g)/,'Cuida el sonido del inicio: que no salga como "j" del español.'],[/[bcdgkmnpstx]$/,'Cierra bien la última letra; en español solemos comérnosla.'],[/./,'Dila despacio, marca la sílaba en mayúsculas y luego dila dentro de la frase.']];
 const tipOf=w=>RULE.find(([r])=>r.test(w))[1];
@@ -296,6 +438,9 @@ const REC=!!navigator.mediaDevices?.getUserMedia&&isSecureContext;
 const rec={on:false,btn:null,el:null,async start(btn,el){
     tts.stop();au.pause();let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:true},video:+cfg.cam?{facingMode:'user',width:{ideal:320},height:{ideal:426}}:false})}
     catch(e){note(e.name==='NotAllowedError'?'El micrófono está bloqueado. Toca el botón de la izquierda en la barra de la dirección y permite el micrófono.':e.name==='NotFoundError'?'No encontré micrófono en este aparato.':'No se pudo abrir el micrófono. Vuelve a intentar.');return}
+    const EXT=/dji|mic mini|wireless|usb|lavalier|r[oø]de|hollyland|external|externo/i;let tk=st.getAudioTracks()[0];
+    try{if(!EXT.test(tk.label)){const x=(await navigator.mediaDevices.enumerateDevices()).find(d=>d.kind==='audioinput'&&EXT.test(d.label));if(x){const s2=await navigator.mediaDevices.getUserMedia({audio:{deviceId:{exact:x.deviceId},channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});tk.stop();st.removeTrack(tk);tk=s2.getAudioTracks()[0];st.addTrack(tk)}}}catch{}
+    rec.mic=tk.label||'';const ext=EXT.test(rec.mic)?` Usando ${rec.mic.slice(0,32)}.`:'';
     const ac=new(window.AudioContext||webkitAudioContext)();await ac.resume();const src=ac.createMediaStreamSource(st),mute=ac.createGain();mute.gain.value=0;mute.connect(ac.destination);
     Object.assign(rec,{on:true,btn,el,st,ac,buf:[],n:0,t:Date.now(),quiet:0,spoke:0,floor:.006,done:false});
     const take=b=>{if(!rec.on)return;b=new Float32Array(b);rec.buf.push(b);rec.n+=b.length;let e=0;for(const v of b)e+=v*v;e=Math.sqrt(e/b.length);const sec=b.length/ac.sampleRate;rec.floor=Math.min(rec.floor*1.002+1e-6,Math.max(.0015,e));air.lvl=Math.min(1,e*9);
@@ -303,11 +448,11 @@ const rec={on:false,btn:null,el:null,async start(btn,el){
     try{const u=URL.createObjectURL(new Blob(['registerProcessor("cap",class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.i=0}process(a){const c=a[0][0];if(c)for(const v of c){this.b[this.i++]=v;if(this.i===2048){this.port.postMessage(this.b.slice());this.i=0}}return true}})'],{type:'text/javascript'}));await ac.audioWorklet.addModule(u);const nd=new AudioWorkletNode(ac,'cap');nd.port.onmessage=e=>take(e.data);src.connect(nd);nd.connect(mute);rec.node=nd}
     catch{const nd=ac.createScriptProcessor(2048,1,1);nd.onaudioprocess=e=>take(e.inputBuffer.getChannelData(0));src.connect(nd);nd.connect(mute);rec.node=nd}
     if(+cfg.cam){const v=$('pip');v.srcObject=st;v.hidden=false;v.play().catch(()=>{})}
-    ear()?.postMessage({});mode('listen');paintRec();note(el===$('txt')||el===$('vcam')?'Te escucho. Toca otra vez cuando termines.':'Te escucho. Cuando termines, quédate callado o toca otra vez.');rec.tick=setInterval(()=>{if(el===$('txt')){$('clock').textContent=`${Math.round((Date.now()-rec.t)/1000)} s`;$('clock').style.display='block'}},500)},
+    ear()?.postMessage({});mode('listen');paintRec();note(el===$('txt')||el===$('vcam')?'Te escucho. Toca otra vez cuando termines.'+ext:'Te escucho. Cuando termines, quédate callado o toca otra vez.'+ext);rec.tick=setInterval(()=>{if(el===$('txt')){$('clock').textContent=`${Math.round((Date.now()-rec.t)/1000)} s`;$('clock').style.display='block'}},500)},
   async stop(drop){if(!rec.on)return;rec.on=false;clearInterval(rec.tick);$('clock').style.display='';air.lvl=0;for(const t of rec.st.getTracks())t.stop();const sr=rec.ac.sampleRate;rec.ac.close().catch(()=>{});$('pip').hidden=true;$('pip').srcObject=null;mode('');paintRec();if(drop)return;
     if(rec.n/sr<.5){note('No alcancé a oírte. Toca el micrófono y habla.');return}
     const b=new AudioBuffer({length:rec.n,numberOfChannels:1,sampleRate:sr}),c=b.getChannelData(0);let p=0;for(const q of rec.buf){c.set(q,p);p+=q.length}rec.buf=[];
-    const o=new OfflineAudioContext(1,Math.ceil(rec.n*16000/sr),16000),s=o.createBufferSource();s.buffer=b;s.connect(o.destination);s.start();const x=(await o.startRendering()).getChannelData(0).slice();note('');
+    const o=new OfflineAudioContext(1,Math.ceil(rec.n*16000/sr),16000),s=o.createBufferSource();s.buffer=b;s.connect(o.destination);s.start();const x=(await o.startRendering()).getChannelData(0).slice();note('');let cl=0,mx=0;for(const v of x){const z=Math.abs(v);if(z>mx)mx=z;if(z>.985)cl++}if(cl>x.length*.002)toast('Tu voz entra saturada. Aleja un poco el micrófono o baja su ganancia.');else if(mx<.03)toast('Te oigo muy bajito. Acerca el micrófono.');
     if(rec.el===$('vcam'))vLoad(x);else{camFor={btn:rec.btn,el:rec.el};take1(x)}}};
 const paintRec=()=>{for(const b of document.querySelectorAll('[data-mic]')){const on=rec.on&&rec.btn===b;b.ariaLabel=on?'Detener':'Hablar';b.classList.toggle('live',on)}$('vcaml').firstChild.data=rec.on&&rec.el===$('vcam')?'Detener':'Hablar'};
 const SOFT=/replaced|viewer_stopped|stopped|busy|interrupted|dismissed/;
@@ -489,7 +634,7 @@ const NATO=/^(alfa|bravo|charlie|delta|echo|foxtrot|golf|hotel|india|juliett|kil
 const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
 const same=(w,h)=>w===h||HOMO.some(g=>g.includes(w)&&g.includes(h))||NATO.test(w)&&lev(w,h)<=(w.length>6?3:w.length>3?1:0);
 const year=s=>s.replace(/\b(20)([1-9]\d)\b/g,(m,a,b)=>'twenty '+b).replace(/\b(two )?thousand (and )?(?=twenty|thirty)/gi,'twenty ').replace(/\b(2\d)\b/g,(m,n)=>'twenty'+(n[1]==='0'?'':' '+'zero one two three four five six seven eight nine'.split(' ')[n[1]]));
-function match(target,heard){target=year(target);heard=year(heard);const N={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','niner':'nine','tree':'three','fife':'five','alpha':'alfa','juliet':'juliett','whisky':'whiskey','xray':'x-ray'};
+function match(target,heard,al){target=year(target);heard=year(heard);const N={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','niner':'nine','tree':'three','fife':'five','alpha':'alfa','juliet':'juliett','whisky':'whiskey','xray':'x-ray'};
   const nz=s=>s.replace(/x-ray/gi,'xray').split(/\s+/).filter(Boolean).map(raw=>({raw:raw.replace(/xray/i,'X-ray'),k:(raw.toLowerCase().match(/[a-z0-9']+/g)||[]).join('').replace(/'/g,'')})).flatMap(o=>/^\d{2,}$/.test(o.k)&&!N[o.k]?[...o.k].map(d=>({raw:d,k:d})):[o]).map(o=>({raw:o.raw,k:N[o.k]||o.k})).filter(o=>o.k);
   const a=nz(target),b=nz(heard.replace(/\b(it|that|what)'s\b/gi,"$1's")),L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
   for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i].k===b[j].k?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
@@ -498,28 +643,32 @@ function match(target,heard){target=year(target);heard=year(heard);const N={'0':
   for(let p=0,q=0;p<a.length;){if(a[p].ok){q=a[p].j+1;p++;continue}let e=p;while(e<a.length&&!a[e].ok)e++;const z=e<a.length?a[e].j:b.length,T=a.slice(p,e),H=b.slice(q,z);let t=0,h=0;
     while(t<T.length&&h<H.length){let f=0;for(let n=1;n<=2&&!f;n++)for(let m=1;m<=3&&!f;m++){if(t+n>T.length||h+m>H.length)continue;const w=T.slice(t,t+n).map(x=>x.k).join('').replace(/-/g,''),o=H.slice(h,h+m).map(x=>x.k).join('').replace(/-/g,'');if(same(w,o)){for(let c=0;c<n;c++){T[t+c].ok=1;T[t+c].j=q+h+m-1}t+=n;h+=m;f=1}}
       if(!f){if(T.length-t>H.length-h)t++;else if(T.length-t<H.length-h)h++;else{t++;h++}}}p=e;q=z}
-  const hit=a.filter(x=>x.ok).length;return{pct:a.length?Math.round(hit/a.length*100):0,html:a.map(x=>x.ok?esc(x.raw):`<mark>${esc(x.raw)}</mark>`).join(' '),all:hit===a.length,a,miss:(()=>{const o=[];let i=0,j=0;while(i<a.length){if(a[i].ok){j=a[i].j+1;i++;continue}let e=i;while(e<a.length&&!a[e].ok)e++;const z=e<a.length?a[e].j:b.length;o.push({w:a.slice(i,e).map(x=>x.raw).join(' '),h:b.slice(j,z).map(x=>x.raw).join(' ')});i=e;j=z}return o})()}}
+  // al trae, por palabra, cuánto le faltó al sonido para ser esa palabra: r no se entendió, d dudosa, o bien
+  a.forEach((w,i)=>{const d=al&&al.length===a.length?al[i].d:null;w.st=d==null?(w.ok?'o':'r'):w.ok?(d>=9?'d':'o'):d>=5?'r':d>=1.5?'d':'o'});
+  const hit=a.filter(x=>x.st==='o').length+a.filter(x=>x.st==='d').length*.5,bad=a.some(x=>x.st==='r');return{pct:a.length?Math.round(hit/a.length*100):0,html:a.map(x=>x.st!=='r'?esc(x.raw):`<mark>${esc(x.raw)}</mark>`).join(' '),all:!bad,a,miss:(()=>{const o=[];let i=0,j=0;while(i<a.length){if(a[i].ok){j=a[i].j+1;i++;continue}let e=i;while(e<a.length&&!a[e].ok)e++;const z=e<a.length?a[e].j:b.length;if(a.slice(i,e).some(x=>x.st==='r'))o.push({w:a.slice(i,e).map(x=>x.raw).join(' '),h:b.slice(j,z).map(x=>x.raw).join(' ')});i=e;j=z}return o})()}}
 let rep='',repN=0;
 function openRep(t){rep=t;$('dt').textContent=t;$('di').value='';$('dr').innerHTML=`<p class="mut">${howTo()}</p>`;if(live)dic.stop();$('dlg').showModal()}
 const howTo=()=>REC?'Escúchala. Luego toca el micrófono y dila viendo el texto.':touch&&!dic?'Escúchala. Luego toca el micrófono, graba la frase con la cámara y toca Usar video.':'Escúchala. Luego toca el micrófono, dila y vuelve a tocarlo.';
 function compare(){const v=$('di').value.trim();if(!v){$('dr').textContent='Primero di la frase.';return}if(live)dic.stop();repShow($('dr'),rep,v)}
 // resultado de repetir una frase: qué se entendió, tu audio contra el correcto y cómo pronunciar
-async function repShow(box,goal,heard,ws){const me=++repN,m=match(goal,ws?ws.filter(w=>!FW.test(w.w)).map(w=>w.w).join(' '):heard),low=new Set(ws?lowW(ws):[]),um=ws?ws.filter(w=>FW.test(w.w)).length:0,k=x=>(word(x)[0]||''),weak=m.a.filter(x=>x.ok&&low.has(k(x.raw))).map(x=>x.raw);
+async function repShow(box,goal,heard,ws){const me=++repN,m=match(goal,ws?ws.filter(w=>!FW.test(w.w)).map(w=>w.w).join(' '):heard,ws?.al),low=new Set(ws&&!ws.al?lowW(ws):[]),um=ws?ws.filter(w=>FW.test(w.w)).length:0,k=x=>(word(x)[0]||''),weak=m.a.filter(x=>x.st==='d'||x.st==='o'&&low.has(k(x.raw))).map(x=>x.raw);
   if(plan&&plan.s[plan.i]?.t==='fra'&&box===$('frr')){plan.n=(plan.n||0)+1;$('fcount').textContent=`Repite 3 frases. Llevas ${Math.min(3,plan.n)}.`;if(plan.n>2){plan.ok=true;bar()}}
   if(ws)log('Frase',ft,m.pct);
-  const good=m.all&&!weak.length;box.innerHTML=`<div class="v rise"><h3>${good?'Se entendió perfecto':m.all?'Se entendió, con palabras poco claras':m.pct>=60?'Casi. Esto no se entendió bien':'Cuesta entenderte en esta'}</h3><p class="said" lang="en">${m.a.map(x=>!x.ok?`<mark>${esc(x.raw)}</mark>`:low.has(k(x.raw))?`<i>${esc(x.raw)}</i>`:esc(x.raw)).join(' ')}</p>${m.all?'':`<p class="mut">Se oyó: «${esc(heard)}»</p>`}${um?`<p class="mut">Se te fue ${um===1?'una muletilla':um+' muletillas'}.</p>`:''}<div class="two">${ws?'<button data-mine="1">Oír cómo lo dije</button>':''}<button data-say="${esc(goal)}">Oír cómo se dice</button></div><div class="rtip full"></div></div>`;
+  const good=m.all&&!weak.length;box.innerHTML=`<div class="v rise"><h3>${good?'Se entendió perfecto':m.all?'Se entendió. Las punteadas quedaron dudosas':m.pct>=60?'Casi. Esto no se entendió bien':'Cuesta entenderte en esta'}</h3><p class="said" lang="en">${m.a.map(x=>x.st==='r'?`<mark>${esc(x.raw)}</mark>`:x.st==='d'||low.has(k(x.raw))?`<i>${esc(x.raw)}</i>`:esc(x.raw)).join(' ')}</p>${m.all?'':`<p class="mut">Se oyó: «${esc(heard)}»</p>`}${um?`<p class="mut">Se te fue ${um===1?'una muletilla':um+' muletillas'}.</p>`:''}<div class="two">${ws?'<button data-mine="1">Oír cómo lo dije</button>':''}<button data-say="${esc(goal)}">Oír cómo se dice</button></div><div class="rtip full"></div></div>`;
   if(ws&&box===$('frr'))box.scrollIntoView({behavior:'smooth',block:'start'});
   if(good)return;const t=box.querySelector('.rtip');{const bad=m.a.filter(x=>!x.ok||low.has(k(x.raw))).map(x=>x.raw),u=[...new Map(bad.map(w=>[w.toLowerCase().replace(/[^a-z-]/g,''),w])).values()].sort((a,b)=>b.length-a.length);t.innerHTML=m.pct<25?'<p class="mut">Se oyó algo muy distinto a la frase. Escúchala otra vez y repítela completa, despacio.</p>':pronBox(localTips(u));return}t.innerHTML='<p class="wait mut"><i></i><i></i><i></i> Viendo cómo mejorar tu pronunciación</p>';
   try{const r=await ask(`You coach English pronunciation for a native Mexican Spanish speaker. He tried to say: "${goal}". A speech recognizer wrote: "${String(heard).slice(0,400)}". Not understood (target -> heard): ${m.miss.map(x=>`${x.w} -> ${x.h||'(nothing)'}`).join('; ')||'none'}. Unclear: ${weak.join(', ')||'none'}. Infer the likely sound problem. Return only a JSON array of at most 4 objects {"w":"target word","heard":"what was heard or empty","como":"how it sounds, spelled for a Mexican reader, stressed syllable in capitals","tip":"one short concrete tip in Mexican Spanish, using tú, about mouth, tongue or length"}.`,'quick');if(me===repN&&t.isConnected)t.innerHTML=pronBox(r)}
   catch(e){if(t.isConnected)t.innerHTML=`<p class="mut">${esc(e.message||'')}</p>`}}
 
 /* examen */
-let ex=null,et='int';const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let ex=null,et='int';
+function fresh(L,n){let v=[];try{v=JSON.parse(localStorage.getItem('readback-vistas')||'[]')}catch{}const z=new Set(v),a=mix(L.filter(x=>!z.has(x[0]))),old=a.length<n;const o=[...a,...mix(L.filter(x=>z.has(x[0])))].slice(0,n);if(old)v=v.filter(t=>!L.some(x=>x[0]===t));try{localStorage.setItem('readback-vistas',JSON.stringify([...new Set([...v,...o.map(x=>x[0])])].slice(-600)))}catch{}return o}
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function exHome(msg){ex=null;$('exh').textContent='Elige tu examen';$('extr').hidden=false;chips('extr',et,k=>{et=k;exHome()});const n=S.e.filter(e=>!e.d).length;
-  $('exb').innerHTML=`${msg?`<p>${esc(msg)}</p>`:''}<div class="kinds"><button data-x="mc"><b>Opción múltiple</b><span>10 preguntas de gramática, vocabulario y uso.</span></button><button data-x="ear"><b>De oído</b><span>Escuchas 6 frases y escribes lo que oíste.</span></button><button data-x="oral"><b>Oral</b><span>Dices 6 frases y ves qué palabras no se entendieron.</span></button></div><p class="mut">Pasas con 80. No es un examen oficial ni da nivel OACI.</p>`}
+  $('exb').innerHTML=`${msg?`<p>${esc(msg)}</p>`:''}<div class="kinds"><button data-x="mc"><b>Opción múltiple</b><span>10 de 40 preguntas, sin repetir hasta que las veas todas.</span></button><button data-x="ear"><b>De oído</b><span>Escuchas 6 frases y escribes lo que oíste.</span></button><button data-x="oral"><b>Oral</b><span>Dices 6 frases y ves qué palabras no se entendieron.</span></button></div><p class="mut">Pasas con 80. No es un examen oficial ni da nivel OACI.</p>`}
 async function exStart(k){
   if(k==='ear'&&!tts){exHome('El examen de oído necesita la voz de la página. Ábrela en Chrome, en tu compu.');return}
-  const items=k==='mc'?mix(E[et]).map(([q,o,a,w])=>{const c=o[a],m=mix(o);return{q,o:m,a:m.indexOf(c),w}}):k==='ear'||k==='oral'?mix(F[et].slice(0,10)).slice(0,6).map(([t,s])=>({t,s})):null;
+  const items=k==='mc'?fresh(E[et],10).map(([q,o,a,w])=>{const c=o[a],m=mix(o);return{q,o:m,a:m.indexOf(c),w}}):k==='ear'||k==='oral'?fresh(F[et].filter(f=>!/Alfa, Bravo|Kilo, Lima|Uniform, Victor/.test(f[0])),6).map(([t,s])=>({t,s})):null;
   if(items){ex={k,items,i:0,pts:0,miss:[]};exShow();return}
   $('exb').innerHTML=thinking('Escribiendo tu examen. Tarda unos segundos.');
   try{
@@ -541,7 +690,7 @@ function exEnd(){const s=ex.pts/ex.items.length*100,n={mc:'Opción múltiple',ea
 $('exb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.x)exStart(d.x);else if(d.home)swap($('exb'),()=>{mode('');exHome()});else if(d.nx){if(live)dic.stop();ex.i++;swap($('exb'),exShow)}else if(d.play)speak(ex.items[ex.i].t,d.play==='slow');else if(b.id==='exm')mic(b,$('exi'));
   else if(d.o){const x=ex.items[ex.i],n=+d.o,ok=n===x.a;for(const z of b.parentNode.children){z.disabled=true;if(+z.dataset.o===x.a)z.className='good';else if(z===b)z.className='bad'}if(ok)ex.pts++;else ex.miss.push([x.q,x.o[x.a],x.w]);exAfter(`<p><b>${ok?'Correcto.':'Incorrecto.'}</b>${jab(ok)} ${esc(x.w)}</p>`)}
-  else if(d.chk){const v=$('exi').value.trim();if(!v){$('exr').textContent=ex.k==='ear'?'Escribe lo que oíste.':'Primero di la frase.';return}if(live)dic.stop();b.disabled=true;const x=ex.items[ex.i],m=match(x.t,v);ex.pts+=m.pct/100;if(!m.all)ex.miss.push([v,x.t,x.s]);exAfter(`<p><b>${m.pct}%</b>${jab(m.pct>=90)}</p><p class="en" lang="en">${m.html}</p><p class="mut">${esc(x.s)}</p>`)}};
+  else if(d.chk){const v=$('exi').value.trim();if(!v){$('exr').textContent=ex.k==='ear'?'Escribe lo que oíste.':'Primero di la frase.';return}if(live)dic.stop();b.disabled=true;const x=ex.items[ex.i],m=match(x.t,v,ex.k==='oral'&&ex.al&&ex.al[1]===v?ex.al[0]:null);ex.pts+=m.pct/100;if(!m.all)ex.miss.push([v,x.t,x.s]);exAfter(`<p><b>${m.pct}%</b>${jab(m.pct>=90)}</p><p class="en" lang="en">${m.html}</p><p class="mut">${esc(x.s)}</p>`)}};
 
 /* frases y progreso */
 let ft='int';
@@ -660,9 +809,10 @@ const wav=x=>{const v=new DataView(new ArrayBuffer(44+x.length*2)),t=(o,s)=>[...
 // reconocedor local de palabras
 let wk=null,wid=0,earErr='';const wcb=new Map;
 function ear(){if(wk)return wk;try{wk=new Worker('voz/oido.js',{type:'module'})}catch(e){earErr=String(e?.message||e);return null}
-  wk.onmessage=({data:m})=>{if(m.load!=null&&m.load<1)say2(`Preparando el oído, solo la primera vez. ${Math.round(m.load*100)}%`);const c=wcb.get(m.id);if(!c)return;if(m.part!=null)say2(`Escribiendo lo que dijiste ${Math.round(m.part*100)}%`);if(m.words||m.error){wcb.delete(m.id);if(m.error)earErr=m.error;c(m.words||null)}};
+  wk.onmessage=({data:m})=>{if(m.load!=null&&m.load<1)say2(`Preparando el oído, solo la primera vez. ${Math.round(m.load*100)}%`);const c=wcb.get(m.id);if(!c)return;if(m.part!=null)say2(`Escribiendo lo que dijiste ${Math.round(m.part*100)}%`);if(m.words||m.error){wcb.delete(m.id);if(m.error)earErr=m.error;lastAl=m.al||null;c(m.words||null)}};
   wk.onerror=e=>{earErr='lector: '+(e.message||'no abrió');for(const c of wcb.values())c(null);wcb.clear();wk=null};return wk}
-const hearWords=(x,cuts)=>new Promise(ok=>{const w=ear();if(!w){ok(null);return}const id=++wid;wcb.set(id,ok);setTimeout(()=>{if(wcb.delete(id))ok(null)},180000);w.postMessage({id,x,cuts})});
+let lastAl=null;
+const hearWords=(x,cuts,goal)=>new Promise(ok=>{const w=ear();if(!w){ok(null);return}const id=++wid;wcb.set(id,ok);setTimeout(()=>{if(wcb.delete(id))ok(null)},180000);lastAl=null;w.postMessage({id,x,cuts,goal})});
 const say2=t=>{const e=document.getElementById('vpc');if(e)e.textContent=t};
 const FW=/^(u+m+|u+h+m*|a+h+|e+h+m*|h*m{2,}|hm+|e+r+m*|mhm|huh)$/;
 const lowW=ws=>[...new Set(ws.filter(w=>w.w.length>2&&!FW.test(w.w)&&!NATO.test(w.w)&&Math.exp(w.p)<.55).map(w=>w.w))].slice(0,8);
@@ -689,15 +839,16 @@ async function vEng(q,c,me){me.q=q;const v=$('veng');if(v&&me.txt)v.innerHTML='<
   try{const r=await judge(q,me.txt,c,me.low);if(vr!==me)return;const f=fixOK(r.fixes);log('Respuesta',c,num(r.score),f);me.eng=`<h2 style="margin-top:26px">Tu inglés</h2>${res(r,num(r.score),f,r.good,sayBox(r.pro,'Dilo así'),detail(r,0))}`;if(e()){e().innerHTML=me.eng;count(e())}}
   catch(x){if(vr===me&&e())e().innerHTML=`<p class="en">${esc(x.message||'No se pudo corregir.')}</p><button data-again="1">Intentar otra vez</button>`;me.again=()=>vEng(q,c,me)}}
 // botón de micrófono en el teléfono: graba, escribe y corrige
-const justWords=async f=>{au.pause();tts.stop();ear()?.postMessage({});let x;try{x=await pcm(f)}catch{throw{message:'No pude abrir esa grabación. Vuelve a intentar.'}}
+const keysOf=g=>match(g,'').a.map(w=>w.k.replace('x-ray','x ray').replace(/[^a-z' ]/g,''));
+const justWords=async(f,goal)=>{au.pause();tts.stop();ear()?.postMessage({});let x;try{x=await pcm(f)}catch{throw{message:'No pude abrir esa grabación. Vuelve a intentar.'}}
   let k=0;for(let i=0;i<x.length;i+=7)k=Math.max(k,Math.abs(x[i]));if(k<.004)throw{message:'La grabación salió sin sonido. Revisa el permiso del micrófono.'};
-  const r=x.length>48000?await analyze(x):null,ws=await hearWords(x,r?r.cuts:[[0,x.length/16000]]);if(!ws)throw{message:`No pude escuchar las palabras en este teléfono. Mándame captura de esto: ${earErr||'sin respuesta'}`};if(!ws.length)throw{message:'No distinguí palabras. Acércate al micrófono y habla un poco más fuerte.'};
+  const r=!goal&&x.length>48000?await analyze(x):null,ws=await hearWords(x,r?r.cuts:[[0,Math.min(25,x.length/16000)]],goal&&keysOf(goal));if(ws)ws.al=lastAl;if(!ws)throw{message:`No pude escuchar las palabras en este teléfono. Mándame captura de esto: ${earErr||'sin respuesta'}`};if(!ws.length)throw{message:'No distinguí palabras. Acércate al micrófono y habla un poco más fuerte.'};
   if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(wav(x));au.src=vurl;vstop=0;return ws};
 const small=()=>`<div class="v"><p class="en">${W('Escuchando tu nota de voz.')}</p><p class="mut" id="vpc">Abriendo la grabación</p></div>`;
 $('mcam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)take1(f)};
 async function take1(f){const{btn,el}=camFor||{btn:$('mic'),el:$('txt')};
-  if(el!==$('txt')){const rp=el===$('fit')||el===$('di'),box=el===$('fit')?$('frr'):el===$('di')?$('dr'):el===$('ci')?$('cmsg'):$('exr'),goal=el===$('fit')?F[ft][fi][0]:rep;mode('think');box.innerHTML=rp?small():'<span id="vpc">Escuchando tu nota de voz</span>';if(rp)box.scrollIntoView({behavior:'smooth',block:'center'});
-    try{const ws=await justWords(f);mode('');const t=ws.map(w=>w.w).filter(w=>rp||!FW.test(w)).join(' ');el.value=t;if(rp)repShow(box,goal,t,ws);else{box.textContent='';if(el===$('ci'))chSend();else $('exb').querySelector('[data-chk]')?.click()}}catch(x){mode('');box.innerHTML=`<p>${esc(x.message||'No se pudo revisar. Vuelve a intentar.')}</p>`}return}
+  if(el!==$('txt')){const rp=el===$('fit')||el===$('di'),box=el===$('fit')?$('frr'):el===$('di')?$('dr'):el===$('ci')?$('cmsg'):$('exr'),goal=el===$('fit')?F[ft][fi][0]:el===$('di')?rep:ex&&ex.k==='oral'&&el!==$('ci')?ex.items[ex.i].t:'';mode('think');box.innerHTML=rp?small():'<span id="vpc">Escuchando tu nota de voz</span>';if(rp)box.scrollIntoView({behavior:'smooth',block:'center'});
+    try{const ws=await justWords(f,goal);if(ex&&goal&&!rp)ex.al=[ws.al,ws.map(w=>w.w).filter(w=>!FW.test(w)).join(' ')];mode('');const t=ws.map(w=>w.w).filter(w=>rp||!FW.test(w)).join(' ');el.value=t;if(rp)repShow(box,goal,t,ws);else{box.textContent='';if(el===$('ci'))chSend();else $('exb').querySelector('[data-chk]')?.click()}}catch(x){mode('');box.innerHTML=`<p>${esc(x.message||'No se pudo revisar. Vuelve a intentar.')}</p>`}return}
   const sm=tab==='sim';mode('think');out(vWait());
   try{vr=await vRead(f);if(!vr.txt)throw{message:`No pude escribir lo que dijiste en este teléfono. Mándame captura de esto: ${earErr||'sin respuesta'}`};$('txt').value=vr.txt;secs=vr.dur;vLog(sm&&sim?sim.c:tr);clock();$('txt').dispatchEvent(new Event('input'));
     if(sm){mode('');$('out').hidden=true;note('Listo. Revisa el texto y toca Siguiente.');scrollTo({top:0,behavior:'smooth'})}else grade()}

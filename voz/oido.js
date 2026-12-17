@@ -57,9 +57,51 @@ function feats(x) {
   return { out, T };
 }
 
-async function hear({ s, t }, x, t0) {
+// Compara el audio contra la frase que se debía decir. Para cada palabra devuelve cuánto le faltó
+// a esa palabra para ser lo que mejor explica el sonido (0 = se dijo tal cual).
+let dict;
+function align(t, lp, goal) {
+  dict ||= new Map(t.map((w, i) => [w, i]));
+  const V = lp.dims[2], F = lp.dims[1], d = lp.data, BL = V - 1, starts = []; let s = '';
+  for (const w of goal) { starts.push(s.length); s += '\u2581' + w.replace(/ /g, '\u2581'); }
+  const n = s.length, arcs = [], into = Array.from({ length: n + 1 }, () => []), edge = new Set([0, n, ...starts]);
+  for (let p = 0; p < n; p++) for (let l = 1; l <= 14 && p + l <= n; l++) { const k = dict.get(s.slice(p, p + l)); if (k != null) { into[p + l].push(arcs.length); arcs.push([p, p + l, k]); } }
+  const A = arcs.length, S = A + 2 * (n + 1), bp = new Int32Array(F * S).fill(-1), best = new Float32Array(F); let cur = new Float32Array(S).fill(-1e9), prev;
+  if (F * S > 4e6) return null;
+  for (let f = 0; f < F; f++) { let b = -1e9; for (let k = 0; k < V; k++) if (d[f * V + k] > b) b = d[f * V + k]; best[f] = b; }
+  for (let f = 0; f < F; f++) {
+    prev = cur; cur = new Float32Array(S).fill(-1e9); const o = f * V;
+    const ends = new Float32Array(n + 1).fill(-1e9), endA = new Int32Array(n + 1).fill(-1);
+    if (f) for (let p = 1; p <= n; p++) for (const a of into[p]) if (prev[a] > ends[p]) { ends[p] = prev[a]; endA[p] = a; }
+    for (let p = 0; p <= n; p++) {
+      const B = A + p, G = A + n + 1 + p; let v = f ? prev[B] : p ? -1e9 : 0, from = f ? B : -1; if (ends[p] > v) { v = ends[p]; from = endA[p]; } if (f && prev[G] > v) { v = prev[G]; from = G; }
+      cur[B] = v + d[o + BL]; bp[f * S + B] = from;
+      if (edge.has(p)) { let g = f ? prev[G] : -1e9, gf = G; const e = (f ? Math.max(prev[B], ends[p]) : p ? -1e9 : 0) - 5; if (e > g) { g = e; gf = f ? (prev[B] >= ends[p] ? B : endA[p]) : -1; } cur[G] = g + best[f] - 0.15; bp[f * S + G] = gf; }
+    }
+    for (let a = 0; a < A; a++) {
+      const [p, , k] = arcs[a]; let v = f ? prev[a] : -1e9, from = a; const B = A + p, G = A + n + 1 + p;
+      if (f ? prev[B] > v : !p) { v = f ? prev[B] : 0; from = f ? B : -1; } if (f && prev[G] > v) { v = prev[G]; from = G; }
+      if (f && ends[p] > v) { if (arcs[endA[p]][2] !== k) { v = ends[p]; from = endA[p]; } else for (const b of into[p]) if (arcs[b][2] !== k && prev[b] > v) { v = prev[b]; from = b; } }
+      cur[a] = v + d[o + k]; bp[f * S + a] = from;
+    }
+  }
+  let q = A + n, v = cur[q]; if (cur[A + n + 1 + n] > v) { v = cur[A + n + 1 + n]; q = A + n + 1 + n; } for (const a of into[n]) if (cur[a] > v) { v = cur[a]; q = a; }
+  if (v < -1e8) return null;
+  const st = new Int32Array(F); for (let f = F - 1; f >= 0; f--) { st[f] = q; q = bp[f * S + q]; }
+  const out = goal.map(() => ({ d: 0, n: 0, a: -1, b: -1 })), wi = p => { let i = starts.length - 1; while (i && starts[i] > p) i--; return i; };
+  let pend = 0;
+  for (let f = 0; f < F; f++) {
+    const c = st[f]; if (c >= A + n + 1) { pend = 0; continue; }
+    const gap = best[f] - d[f * V + (c < A ? arcs[c][2] : BL)];
+    if (c < A) { const w = out[wi(arcs[c][0])]; w.d += gap + pend; pend = 0; if (w.a < 0) w.a = f * .04; w.b = f * .04 + .04; w.n++; } else pend += gap;
+  }
+  if (pend) out.at(-1).d += pend;
+  return out;
+}
+
+async function hear({ s, t }, x, t0, goal, keep) {
   const { out, T } = feats(x), r = await s.run({ audio_signal: new ort.Tensor('float32', out, [1, MEL, T]), length: new ort.Tensor('int64', BigInt64Array.of(BigInt(T)), [1]) });
-  const lp = r[s.outputNames[0]], V = lp.dims[2], F = lp.dims[1], d = lp.data, words = []; let prev = V - 1;
+  const lp = r[s.outputNames[0]]; if (goal) keep.al = align(t, lp, goal); const V = lp.dims[2], F = lp.dims[1], d = lp.data, words = []; let prev = V - 1;
   for (let f = 0; f < F; f++) {
     let b = 0, v = -1e9; for (let k = 0; k < V; k++) if (d[f * V + k] > v) { v = d[f * V + k]; b = k; }
     if (b !== V - 1) {
@@ -75,8 +117,8 @@ async function hear({ s, t }, x, t0) {
 onmessage = async ({ data }) => {
   try {
     const m = await load(); if (!data.x) return;
-    const words = []; let i = 0;
-    for (const [a, b] of data.cuts) { postMessage({ id: data.id, part: i++ / data.cuts.length }); words.push(...await hear(m, data.x.subarray(Math.floor(a * 16000), Math.floor(b * 16000)), a)); }
-    postMessage({ id: data.id, words });
+    const words = [], keep = {}; let i = 0;
+    for (const [a, b] of data.cuts) { postMessage({ id: data.id, part: i++ / data.cuts.length }); words.push(...await hear(m, data.x.subarray(Math.floor(a * 16000), Math.floor(b * 16000)), a, data.goal, keep)); }
+    postMessage({ id: data.id, words, al: keep.al || null });
   } catch (e) { postMessage({ id: data.id, error: String(e?.message || e) }); }
 };
