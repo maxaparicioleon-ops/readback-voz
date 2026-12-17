@@ -222,7 +222,7 @@ int:[
 ['"I escalated the case" means:',['Lo cancelé','Lo pasé a un supervisor','Lo cerré','Lo repetí'],1,'Escalar es pasarlo a alguien con más autoridad.'],
 ['Best answer when you did not hear the question:',['What?','Repeat.','Could you repeat that, please?','I no understand.'],2,'Es cortés y claro.'],
 ['I ___ my last job in 2024.',['have left','left','leave','was leave'],1,'Con una fecha terminada se usa pasado simple.'],
-['Which one is a false friend mistake?',['I currently work in sales.','Actually I work in sales, desde 2025.','I work in sales at the moment.','I have a sales job now.'],1,'"Actually" significa "en realidad". Para "actualmente" es "currently".'],
+['"Actually, I work in sales" means:',['Actualmente trabajo en ventas.','En realidad, trabajo en ventas.','Antes trabajaba en ventas.','Ojalá trabajara en ventas.'],1,'"Actually" significa "en realidad". Para "actualmente" se dice "currently".'],
 ['I am good ___ solving problems.',['in','at','on','for'],1,'Es "good at" más verbo con -ing.']],
 neg:[
 ['We need to ___ the meeting to Friday.',['postpone','cancel','retire','delay of'],0,'"Postpone" es mover a una fecha posterior.'],
@@ -344,7 +344,7 @@ const shape=x=>({h:(x.h||[]).map(({t,k,c,s,m})=>m>=0?{t,k,c,s,m}:{t,k,c,s}),e:(x
 function merge(x){x=shape(x);const h=new Map(S.h.concat(x.h).map(i=>[i.t,i])),e=new Map();for(const i of S.e.concat(x.e)){const k=i.a+'|'+i.b,o=e.get(k);if(!o||i.u>o.u)e.set(k,i)}S={h:[...h.values()].sort((a,b)=>a.t-b.t).slice(-300),e:[...e.values()].sort((a,b)=>b.u-a.u||(a.a+a.b<b.a+b.b?-1:1)).slice(0,120)}}
 try{merge(JSON.parse(localStorage.getItem('readback')||'{}'))}catch{}
 async function push(){if(!doc||!ready)return;if(busy){again=true;return}busy=true;try{await doc.set(JSON.parse(JSON.stringify(S)))}catch{}busy=false;if(again){again=false;push()}}
-function log(k,c,s,errs){S.h.push({t:Date.now(),k,c,s:Math.round(s)});for(const f of errs||[]){const o=S.e.find(i=>i.a===f.said&&i.b===f.say);if(o){o.n++;o.u=Date.now();o.d=false}else S.e.unshift({a:f.said,b:f.say,w:f.why,n:1,u:Date.now(),d:false})}merge({});keep();push();const k2={Respuesta:'prac','Plática':'chat',Entrevista:'sim',Voz:'voz'}[k]||'exam';if(plan&&plan.s[plan.i]?.t===k2){plan.ok=true;bar()}}
+function log(k,c,s,errs){S.h.push({t:Date.now(),k,c,s:Math.round(s)});for(const f of errs||[]){const o=S.e.find(i=>i.a===f.said&&i.b===f.say);if(o){o.n++;o.u=Date.now();o.d=false}else S.e.unshift({a:f.said,b:f.say,w:f.why,n:1,u:Date.now(),d:false})}merge({});keep();push();const k2={Respuesta:'prac','Plática':'chat',Entrevista:'sim',Voz:'voz',Frase:'-'}[k]||'exam';if(plan&&plan.s[plan.i]?.t===k2){plan.ok=true;bar()}}
 
 /* tono de las correcciones */
 const tone=()=>+cfg.tone,any=a=>a[Math.floor(Math.random()*a.length)];
@@ -484,11 +484,20 @@ async function simNext(){
 }
 
 /* repetir y comparar */
-function match(target,heard){const N={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','niner':'nine','tree':'three','fife':'five','alpha':'alfa','juliet':'juliett','whisky':'whiskey','xray':'x-ray'};
+const HOMO=['role roll','to too two','for four fore','eight ate','right write','your youre','there their theyre','no know','here hear','week weak','by buy bye','one won','apologize apologise','ill isle aisle','im am','see sea','meet meat','our hour','new knew','through threw','would wood','alfa alpha','xray x-ray'].map(x=>x.split(' '));
+const NATO=/^(alfa|bravo|charlie|delta|echo|foxtrot|golf|hotel|india|juliett|kilo|lima|mike|november|oscar|papa|quebec|romeo|sierra|tango|uniform|victor|whiskey|xray|yankee|zulu|license)$/;
+const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+const same=(w,h)=>w===h||HOMO.some(g=>g.includes(w)&&g.includes(h))||NATO.test(w)&&lev(w,h)<=(w.length>6?3:w.length>3?1:0);
+const year=s=>s.replace(/\b(20)([1-9]\d)\b/g,(m,a,b)=>'twenty '+b).replace(/\b(two )?thousand (and )?(?=twenty|thirty)/gi,'twenty ').replace(/\b(2\d)\b/g,(m,n)=>'twenty'+(n[1]==='0'?'':' '+'zero one two three four five six seven eight nine'.split(' ')[n[1]]));
+function match(target,heard){target=year(target);heard=year(heard);const N={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','niner':'nine','tree':'three','fife':'five','alpha':'alfa','juliet':'juliett','whisky':'whiskey','xray':'x-ray'};
   const nz=s=>s.replace(/x-ray/gi,'xray').split(/\s+/).filter(Boolean).map(raw=>({raw:raw.replace(/xray/i,'X-ray'),k:(raw.toLowerCase().match(/[a-z0-9']+/g)||[]).join('').replace(/'/g,'')})).flatMap(o=>/^\d{2,}$/.test(o.k)&&!N[o.k]?[...o.k].map(d=>({raw:d,k:d})):[o]).map(o=>({raw:o.raw,k:N[o.k]||o.k})).filter(o=>o.k);
   const a=nz(target),b=nz(heard.replace(/\b(it|that|what)'s\b/gi,"$1's")),L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
   for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i].k===b[j].k?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
   let i=0,j=0;while(i<a.length){if(j<b.length&&a[i].k===b[j].k){a[i].ok=1;a[i].j=j;i++;j++}else if(j<b.length&&L[i][j+1]>=L[i+1][j])j++;else i++}
+  // dentro de cada hueco, perdona lo que se oyó igual aunque se escriba distinto
+  for(let p=0,q=0;p<a.length;){if(a[p].ok){q=a[p].j+1;p++;continue}let e=p;while(e<a.length&&!a[e].ok)e++;const z=e<a.length?a[e].j:b.length,T=a.slice(p,e),H=b.slice(q,z);let t=0,h=0;
+    while(t<T.length&&h<H.length){let f=0;for(let n=1;n<=2&&!f;n++)for(let m=1;m<=3&&!f;m++){if(t+n>T.length||h+m>H.length)continue;const w=T.slice(t,t+n).map(x=>x.k).join('').replace(/-/g,''),o=H.slice(h,h+m).map(x=>x.k).join('').replace(/-/g,'');if(same(w,o)){for(let c=0;c<n;c++){T[t+c].ok=1;T[t+c].j=q+h+m-1}t+=n;h+=m;f=1}}
+      if(!f){if(T.length-t>H.length-h)t++;else if(T.length-t<H.length-h)h++;else{t++;h++}}}p=e;q=z}
   const hit=a.filter(x=>x.ok).length;return{pct:a.length?Math.round(hit/a.length*100):0,html:a.map(x=>x.ok?esc(x.raw):`<mark>${esc(x.raw)}</mark>`).join(' '),all:hit===a.length,a,miss:(()=>{const o=[];let i=0,j=0;while(i<a.length){if(a[i].ok){j=a[i].j+1;i++;continue}let e=i;while(e<a.length&&!a[e].ok)e++;const z=e<a.length?a[e].j:b.length;o.push({w:a.slice(i,e).map(x=>x.raw).join(' '),h:b.slice(j,z).map(x=>x.raw).join(' ')});i=e;j=z}return o})()}}
 let rep='',repN=0;
 function openRep(t){rep=t;$('dt').textContent=t;$('di').value='';$('dr').innerHTML=`<p class="mut">${howTo()}</p>`;if(live)dic.stop();$('dlg').showModal()}
@@ -497,6 +506,7 @@ function compare(){const v=$('di').value.trim();if(!v){$('dr').textContent='Prim
 // resultado de repetir una frase: qué se entendió, tu audio contra el correcto y cómo pronunciar
 async function repShow(box,goal,heard,ws){const me=++repN,m=match(goal,ws?ws.filter(w=>!FW.test(w.w)).map(w=>w.w).join(' '):heard),low=new Set(ws?lowW(ws):[]),um=ws?ws.filter(w=>FW.test(w.w)).length:0,k=x=>(word(x)[0]||''),weak=m.a.filter(x=>x.ok&&low.has(k(x.raw))).map(x=>x.raw);
   if(plan&&plan.s[plan.i]?.t==='fra'&&box===$('frr')){plan.n=(plan.n||0)+1;$('fcount').textContent=`Repite 3 frases. Llevas ${Math.min(3,plan.n)}.`;if(plan.n>2){plan.ok=true;bar()}}
+  if(ws)log('Frase',ft,m.pct);
   const good=m.all&&!weak.length;box.innerHTML=`<div class="v rise"><h3>${good?'Se entendió perfecto':m.all?'Se entendió, con palabras poco claras':m.pct>=60?'Casi. Esto no se entendió bien':'Cuesta entenderte en esta'}</h3><p class="said" lang="en">${m.a.map(x=>!x.ok?`<mark>${esc(x.raw)}</mark>`:low.has(k(x.raw))?`<i>${esc(x.raw)}</i>`:esc(x.raw)).join(' ')}</p>${m.all?'':`<p class="mut">Se oyó: «${esc(heard)}»</p>`}${um?`<p class="mut">Se te fue ${um===1?'una muletilla':um+' muletillas'}.</p>`:''}<div class="two">${ws?'<button data-mine="1">Oír cómo lo dije</button>':''}<button data-say="${esc(goal)}">Oír cómo se dice</button></div><div class="rtip full"></div></div>`;
   if(ws&&box===$('frr'))box.scrollIntoView({behavior:'smooth',block:'start'});
   if(good)return;const t=box.querySelector('.rtip');{const bad=m.a.filter(x=>!x.ok||low.has(k(x.raw))).map(x=>x.raw),u=[...new Map(bad.map(w=>[w.toLowerCase().replace(/[^a-z-]/g,''),w])).values()].sort((a,b)=>b.length-a.length);t.innerHTML=m.pct<25?'<p class="mut">Se oyó algo muy distinto a la frase. Escúchala otra vez y repítela completa, despacio.</p>':pronBox(localTips(u));return}t.innerHTML='<p class="wait mut"><i></i><i></i><i></i> Viendo cómo mejorar tu pronunciación</p>';
@@ -655,7 +665,7 @@ function ear(){if(wk)return wk;try{wk=new Worker('voz/oido.js',{type:'module'})}
 const hearWords=(x,cuts)=>new Promise(ok=>{const w=ear();if(!w){ok(null);return}const id=++wid;wcb.set(id,ok);setTimeout(()=>{if(wcb.delete(id))ok(null)},180000);w.postMessage({id,x,cuts})});
 const say2=t=>{const e=document.getElementById('vpc');if(e)e.textContent=t};
 const FW=/^(u+m+|u+h+m*|a+h+|e+h+m*|h*m{2,}|hm+|e+r+m*|mhm|huh)$/;
-const lowW=ws=>[...new Set(ws.filter(w=>w.w.length>2&&!FW.test(w.w)&&Math.exp(w.p)<.55).map(w=>w.w))].slice(0,8);
+const lowW=ws=>[...new Set(ws.filter(w=>w.w.length>2&&!FW.test(w.w)&&!NATO.test(w.w)&&Math.exp(w.p)<.55).map(w=>w.w))].slice(0,8);
 function blend(r,ws){if(!ws)return;const fl=ws.filter(w=>FW.test(w.w)),real=ws.filter(w=>!FW.test(w.w)),o=fl.map(w=>({a:Math.max(0,w.a-.08),b:Math.max(w.b+.1,w.a+.3)}));
   for(const c of r.fill){if(o.some(q=>q.a<c.b+.15&&c.a<q.b+.15))continue;const m=(c.a+c.b)/2;if(c.b-c.a<.75&&real.some(w=>w.a-.06<=m&&w.b+.12>=m))continue;o.push(c)}
   r.fill=o.sort((a,b)=>a.a-b.a);r.words=ws;r.low=lowW(ws);if(real.length>5)r.wpm=Math.round(real.length/r.dur*60);
@@ -766,6 +776,6 @@ const boot=d=>{camUI();d=d||{};tr=d.tr||'int';qi=d.qi||0;sim=d.sim||null;ex=d.ex
 H?.ready?H.ready(boot):boot(H?.data);
 }
 </script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
 </body>
 </html>
